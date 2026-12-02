@@ -1,5 +1,4 @@
 # Library System Entities (Tripple K Associates)
-# Author: Lemayian Ole Riamet
 
 These are the entities I think the library system needs to track. For each one I have listed the identifier (the field that uniquely identifies a record) and the attributes (all other fields we store), plus example records.
 
@@ -23,9 +22,11 @@ Entities:
 A physical book held in the firm's library.
 
 **Identifier:**
-- `Book_ID` — unique ID for each book
+
+- `Book_ID` unique ID for each book
 
 **Attributes:**
+
 - Title
 - Author
 - ISBN
@@ -55,9 +56,11 @@ Example records:
 An electronic item such as a PDF, template, article, or training video.
 
 **Identifier:**
-- `Resource_ID` — unique ID for each digital resource
+
+- `Resource_ID` unique ID for each digital resource
 
 **Attributes:**
+
 - Title
 - Author (person or organisation that created it)
 - Resource_Type (E-Book / PDF / Template / Article / Video)
@@ -83,12 +86,14 @@ Example records:
 
 ## 3. Member
 
-A person authorised to borrow from the library — advocate, paralegal, secretary, or pupil.
+A person authorised to borrow from the library such as an advocate, paralegal, secretary, or pupil.
 
 **Identifier:**
-- `Member_ID` — unique ID for each member
+
+- `Member_ID` unique ID for each member
 
 **Attributes:**
+
 - Full_Name
 - Role (Senior Partner / Partner / Associate / Paralegal / Legal Secretary / Pupil / Other)
 - Department
@@ -101,13 +106,13 @@ A person authorised to borrow from the library — advocate, paralegal, secretar
 
 Example records:
 
-| Member_ID | Full_Name           | Role            | Department                      | Email                             | Phone            | LSK_Number       | Date_Joined | Active | Max_Loans_Allowed |
-| --------- | ------------------- | --------------- | ------------------------------- | --------------------------------- | ---------------- | ---------------- | ----------- | ------ | ----------------- |
-| M001      | Lemayian Ole Riamet | Associate       | Litigation & Dispute Resolution | lemayian@tripplekassociates.com   | +254 712 000 001 | LSK/A/2025/04821 | 2025-03-01  | Yes    | 5                 |
-| M002      | Achieng Otieno      | Senior Partner  | Corporate & Commercial          | a.otieno@tripplekassociates.com   | +254 712 000 002 | LSK/A/2008/01234 | 2010-06-01  | Yes    | 10                |
-| M003      | Dennis Kiptoo       | Paralegal       | Employment & Labour             | d.kiptoo@tripplekassociates.com   | +254 712 000 003 | null             | 2024-01-10  | Yes    | 3                 |
-| M004      | Fatuma Yusuf        | Legal Secretary | Conveyancing & Property         | f.yusuf@tripplekassociates.com    | +254 712 000 004 | null             | 2021-04-22  | Yes    | 2                 |
-| M005      | Waweru Kamau        | Partner         | Tax & Revenue                   | w.kamau@tripplekassociates.com    | +254 712 000 005 | LSK/A/2015/03312 | 2016-09-15  | Yes    | 10                |
+| Member_ID | Full_Name           | Role            | Department                      | Email                           | Phone            | LSK_Number       | Date_Joined | Active | Max_Loans_Allowed |
+| --------- | ------------------- | --------------- | ------------------------------- | ------------------------------- | ---------------- | ---------------- | ----------- | ------ | ----------------- |
+| M001      | Lemayian Ole Riamet | Associate       | Litigation & Dispute Resolution | <lemayian@tripplekassociates.com> | +254 712 000 001 | LSK/A/2025/04821 | 2025-03-01  | Yes    | 5                 |
+| M002      | Achieng Otieno      | Senior Partner  | Corporate & Commercial          | <a.otieno@tripplekassociates.com> | +254 712 000 002 | LSK/A/2008/01234 | 2010-06-01  | Yes    | 10                |
+| M003      | Dennis Kiptoo       | Paralegal       | Employment & Labour             | <d.kiptoo@tripplekassociates.com> | +254 712 000 003 | null             | 2024-01-10  | Yes    | 3                 |
+| M004      | Fatuma Yusuf        | Legal Secretary | Conveyancing & Property         | <f.yusuf@tripplekassociates.com>  | +254 712 000 004 | null             | 2021-04-22  | Yes    | 2                 |
+| M005      | Waweru Kamau        | Partner         | Tax & Revenue                   | <w.kamau@tripplekassociates.com>  | +254 712 000 005 | LSK/A/2015/03312 | 2016-09-15  | Yes    | 10                |
 
 ---
 
@@ -116,12 +121,14 @@ Example records:
 A record of a member borrowing a book or digital resource.
 
 **Identifier:**
-- `Loan_ID` — unique ID for each loan transaction
+
+- `Loan_ID` unique ID for each loan transaction
 
 **Attributes:**
+
 - Member_ID (foreign key → Member)
 - Item_ID (the Book_ID or Resource_ID that was borrowed)
-- Item_Type (Book / DigitalResource — indicates which entity Item_ID belongs to)
+- Item_Type (Book / DigitalResource indicates which entity Item_ID belongs to)
 - Date_Borrowed
 - Due_Date
 - Date_Returned (null if not yet returned)
@@ -147,16 +154,18 @@ Example records:
 A hold placed by a member on an item that is currently unavailable.
 
 **Identifier:**
-- `Reservation_ID` — unique ID for each reservation
+
+- `Reservation_ID` unique ID for each reservation
 
 **Attributes:**
+
 - Member_ID (foreign key → Member)
 - Item_ID (Book_ID or Resource_ID being reserved)
 - Item_Type (Book / DigitalResource)
 - Date_Reserved
 - Expiry_Date (reservation lapses on this date if the item is not collected)
 - Status (Pending / Ready for Collection / Collected / Cancelled / Expired)
-- Notified (Yes / No — whether the member has been told the item is ready)
+- Notified (Yes / No whether the member has been told the item is ready)
 
 Example records:
 
@@ -173,9 +182,11 @@ Example records:
 A penalty charged when an item is returned late, reported lost, or returned damaged.
 
 **Identifier:**
-- `Fine_ID` — unique ID for each fine
+
+- `Fine_ID` unique ID for each fine
 
 **Attributes:**
+
 - Loan_ID (foreign key → Loan)
 - Member_ID (foreign key → Member)
 - Fine_Type (Overdue / Lost Item / Damaged Item)
@@ -203,9 +214,11 @@ The overdue rate used is KES 10 per day (42 days = KES 420, 5 days = KES 50).
 The company or organisation that published a book or resource.
 
 **Identifier:**
-- `Publisher_ID` — unique ID for each publisher
+
+- `Publisher_ID` unique ID for each publisher
 
 **Attributes:**
+
 - Name
 - Country
 - Website
@@ -214,13 +227,13 @@ The company or organisation that published a book or resource.
 
 Example records:
 
-| Publisher_ID | Name                                           | Country      | Website                   | Contact_Email                    | Specialisation |
-| ------------ | ---------------------------------------------- | ------------ | ------------------------- | -------------------------------- | -------------- |
-| PUB001       | Law Society of Kenya (LSK) Publications        | Kenya        | www.lsk.or.ke             | publications@lsk.or.ke           | Legal          |
-| PUB002       | LawAfrica Publishing Ltd                       | Kenya        | www.lawafrica.com         | orders@lawafrica.com             | Legal          |
-| PUB003       | LexisNexis                                     | South Africa | www.lexisnexis.co.za      | orders@lexisnexis.co.za          | Legal          |
-| PUB004       | Kenya Law (National Council for Law Reporting) | Kenya        | www.kenyalaw.org          | info@kenyalaw.org                | Government     |
-| PUB005       | Tripple K Associates (Internal)                | Kenya        | null                      | library@tripplekassociates.com   | Internal       |
+| Publisher_ID | Name                                           | Country      | Website              | Contact_Email                  | Specialisation |
+| ------------ | ---------------------------------------------- | ------------ | -------------------- | ------------------------------ | -------------- |
+| PUB001       | Law Society of Kenya (LSK) Publications        | Kenya        | <www.lsk.or.ke>        | <publications@lsk.or.ke>         | Legal          |
+| PUB002       | LawAfrica Publishing Ltd                       | Kenya        | <www.lawafrica.com>    | <orders@lawafrica.com>           | Legal          |
+| PUB003       | LexisNexis                                     | South Africa | <www.lexisnexis.co.za> | <orders@lexisnexis.co.za>        | Legal          |
+| PUB004       | Kenya Law (National Council for Law Reporting) | Kenya        | <www.kenyalaw.org>     | <info@kenyalaw.org>              | Government     |
+| PUB005       | Tripple K Associates (Internal)                | Kenya        | null                 | <library@tripplekassociates.com> | Internal       |
 
 ---
 
@@ -229,9 +242,11 @@ Example records:
 A label used to group books and resources by practice area or subject.
 
 **Identifier:**
-- `Category_ID` — unique ID for each category
+
+- `Category_ID` unique ID for each category
 
 **Attributes:**
+
 - Name
 - Description
 - Parent_Category_ID (foreign key → Category; only set for sub-categories, null for top-level categories)
