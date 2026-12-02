@@ -30,8 +30,8 @@ Sample data illustrating each entity. See `lemayian_entities.md` for field defin
 
 ## Member
 
-| Member_ID | Full_Name           | Role            | Department                      | Email                           | Phone            | LSK_Number       | Date_Joined | Active | Max_Loans_Allowed |
-| --------- | ------------------- | --------------- | ------------------------------- | ------------------------------- | ---------------- | ---------------- | ----------- | ------ | ----------------- |
+| Member_ID | Full_Name           | Role            | Department                      | Email                             | Phone            | LSK_Number       | Date_Joined | Active | Max_Loans_Allowed |
+| --------- | ------------------- | --------------- | ------------------------------- | --------------------------------- | ---------------- | ---------------- | ----------- | ------ | ----------------- |
 | M001      | Lemayian Ole Riamet | Associate       | Litigation & Dispute Resolution | <lemayian@tripplekassociates.com> | +254 712 000 001 | LSK/A/2025/04821 | 2025-03-01  | Yes    | 5                 |
 | M002      | Achieng Otieno      | Senior Partner  | Corporate & Commercial          | <a.otieno@tripplekassociates.com> | +254 712 000 002 | LSK/A/2008/01234 | 2010-06-01  | Yes    | 10                |
 | M003      | Dennis Kiptoo       | Paralegal       | Employment & Labour             | <d.kiptoo@tripplekassociates.com> | +254 712 000 003 | null             | 2024-01-10  | Yes    | 3                 |
@@ -77,13 +77,13 @@ Overdue rate: KES 10 per day (42 days = KES 420, 5 days = KES 50).
 
 ## Publisher
 
-| Publisher_ID | Name                                           | Country      | Website              | Contact_Email                  | Specialisation |
-| ------------ | ---------------------------------------------- | ------------ | -------------------- | ------------------------------ | -------------- |
+| Publisher_ID | Name                                           | Country      | Website                | Contact_Email                    | Specialisation |
+| ------------ | ---------------------------------------------- | ------------ | ---------------------- | -------------------------------- | -------------- |
 | PUB001       | Law Society of Kenya (LSK) Publications        | Kenya        | <www.lsk.or.ke>        | <publications@lsk.or.ke>         | Legal          |
 | PUB002       | LawAfrica Publishing Ltd                       | Kenya        | <www.lawafrica.com>    | <orders@lawafrica.com>           | Legal          |
 | PUB003       | LexisNexis                                     | South Africa | <www.lexisnexis.co.za> | <orders@lexisnexis.co.za>        | Legal          |
 | PUB004       | Kenya Law (National Council for Law Reporting) | Kenya        | <www.kenyalaw.org>     | <info@kenyalaw.org>              | Government     |
-| PUB005       | Tripple K Associates (Internal)                | Kenya        | null                 | <library@tripplekassociates.com> | Internal       |
+| PUB005       | Tripple K Associates (Internal)                | Kenya        | null                   | <library@tripplekassociates.com> | Internal       |
 
 ---
 

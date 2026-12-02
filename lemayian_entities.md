@@ -21,9 +21,10 @@ Entities:
 
 A physical book held in the firm's library.
 
-**Identifier:**
+**Identifiers:**
 
-- `Book_ID` unique ID for each book
+- `Book_ID` unique internal ID for each book
+- `ISBN` globally unique per edition and can be used to look up a book directly
 
 **Attributes:**
 
@@ -45,9 +46,10 @@ A physical book held in the firm's library.
 
 An electronic item such as a PDF, template, article, or training video.
 
-**Identifier:**
+**Identifiers:**
 
-- `Resource_ID` unique ID for each digital resource
+- `Resource_ID` unique internal ID for each digital resource
+- `File_URL` unique path to the file. No two resources share the same location
 
 **Attributes:**
 
@@ -68,9 +70,11 @@ An electronic item such as a PDF, template, article, or training video.
 
 A person authorised to borrow from the library such as an advocate, paralegal, secretary, or pupil.
 
-**Identifier:**
+**Identifiers:**
 
-- `Member_ID` unique ID for each member
+- `Member_ID` unique internal ID for each member
+- `Email` unique per person in the firm
+- `LSK_Number` unique across all advocates in Kenya (for advocates only and null for all other roles)
 
 **Attributes:**
 
@@ -154,9 +158,10 @@ A penalty charged when an item is returned late, reported lost, or returned dama
 
 The company or organisation that published a book or resource.
 
-**Identifier:**
+**Identifiers:**
 
-- `Publisher_ID` unique ID for each publisher
+- `Publisher_ID` unique internal ID for each publisher
+- `Name` unique as staff will mostly search by name
 
 **Attributes:**
 
@@ -172,9 +177,10 @@ The company or organisation that published a book or resource.
 
 A label used to group books and resources by practice area or subject.
 
-**Identifier:**
+**Identifiers:**
 
-- `Category_ID` unique ID for each category
+- `Category_ID` unique internal ID for each category
+- `Name` unique within the system
 
 **Attributes:**
 
